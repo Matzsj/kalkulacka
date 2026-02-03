@@ -70,6 +70,10 @@ namespace kalkulacka
             {
                 Display.Text += "9";
             }
+            else if (button.Content.ToString() == "0")
+            {
+                Display.Text += "0";
+            }
             else if (button.Content.ToString() == "=")
             {
                 Calculate(sender, e);
@@ -82,6 +86,10 @@ namespace kalkulacka
             {
                 Display.Text += "*";
             }
+            else if (button.Content.ToString() == "%")
+            {
+                Display.Text += "%";
+            }
             else if (button.Content.ToString() == "C")
             {
                 Display.Text = "";
@@ -93,6 +101,13 @@ namespace kalkulacka
             else if (button.Content.ToString() == ".")
             {
                 Display.Text += ".";
+            }
+            else if (button.Content.ToString() == "DEL")
+            {
+                if (Display.Text.Length > 0)
+                {
+                    Display.Text = Display.Text.Substring(0, Display.Text.Length - 1);
+                }
             }
         }
         
