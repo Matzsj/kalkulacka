@@ -109,6 +109,80 @@ namespace kalkulacka
                     Display.Text = Display.Text.Substring(0, Display.Text.Length - 1);
                 }
             }
+            else if (button.Content.ToString() == "1/x")
+            {
+                try
+                {
+                    if (!string.IsNullOrEmpty(Display.Text))
+                    {
+                        double value = double.Parse(Display.Text);
+                        if (value != 0)
+                        {
+                            Display.Text = (1 / value).ToString();
+                        }
+                        else
+                        {
+                            Display.Text = "Error";
+                        }
+                    }
+                }
+                catch
+                {
+                    Display.Text = "Error";
+                }
+            }
+            else if (button.Content.ToString() == "x2")
+            {
+                try
+                {
+                    if (!string.IsNullOrEmpty(Display.Text))
+                    {
+                        double value = double.Parse(Display.Text);
+                        Display.Text = (value * value).ToString();
+                    }
+                }
+                catch
+                {
+                    Display.Text = "Error";
+                }
+            }
+            else if (button.Content.ToString() == "√x")
+            {
+                try
+                {
+                    if (!string.IsNullOrEmpty(Display.Text))
+                    {
+                        double value = double.Parse(Display.Text);
+                        if (value >= 0)
+                        {
+                            Display.Text = Math.Sqrt(value).ToString();
+                        }
+                        else
+                        {
+                            Display.Text = "Error";
+                        }
+                    }
+                }
+                catch
+                {
+                    Display.Text = "Error";
+                }
+            }
+            else if (button.Content.ToString() == "+/-")
+            {
+                try
+                {
+                    if (!string.IsNullOrEmpty(Display.Text))
+                    {
+                        double value = double.Parse(Display.Text);
+                        Display.Text = (-value).ToString();
+                    }
+                }
+                catch
+                {
+                    Display.Text = "Error";
+                }
+            }
         }
         
         private void Calculate(object sender, RoutedEventArgs e)
